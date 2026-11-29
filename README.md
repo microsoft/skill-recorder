@@ -201,7 +201,9 @@ Windows). After manual sign-in, retry the analysis yourself. Signing in from a s
 or automation builder does not automatically repeat a build or installation.
 
 To inspect the script before running it, set install options, update, or uninstall, see
-[`INSTALL.md`](INSTALL.md).
+[`INSTALL.md`](INSTALL.md). The app checks for stable releases on startup and
+offers **Check for updates** in the tray. It only notifies; it does not install
+updates. Set `SKILL_RECORDER_DISABLE_UPDATE_CHECK=1` to turn off both checks.
 
 ### Bring your own model
 

@@ -365,6 +365,13 @@ patches, hashes, and relinking instructions required by the bundled libraries.
 
 ## Updating and uninstalling
 
+Skill Recorder checks `api.github.com` for the latest stable release on startup.
+It sends no telemetry or recording data and does not download or install updates.
+The tray's **Check for updates** action lets you check again. Notifications link
+to release notes and installation instructions; each version is announced once
+automatically. Set `SKILL_RECORDER_DISABLE_UPDATE_CHECK=1` in the app's launch
+environment to disable automatic and manual checks.
+
 To update, rerun the source installer with the new release's full commit SHA.
 On Windows, the installer leaves running copies untouched and does not launch
 the new revision. Finish recording, choose **Quit** in every running copy, wait

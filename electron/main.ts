@@ -32,6 +32,7 @@ import { registerSingleInstance } from "./single-instance";
 import { SkillBuilder } from "./skillbuilder/builder";
 import { AutomationBuilder } from "./automationbuilder/builder";
 import { createTray } from "./tray";
+import { setupUpdateNotifications } from "./update-notifications";
 import { dockIcon } from "./icons";
 import { AudioRecorder } from "./audio/recorder";
 import { TerminalSession } from "./terminal/session";
@@ -543,6 +544,7 @@ app.whenReady().then(async () => {
   screen.on("display-removed", handleDisplayChange);
   screen.on("display-metrics-changed", handleDisplayChange);
 
+  const checkForUpdates = setupUpdateNotifications();
   try {
     createTray(
       recorder,
@@ -550,6 +552,7 @@ app.whenReady().then(async () => {
       requestStopRecording,
       showRecorderWindow,
       showRecordingControls,
+      checkForUpdates && (() => void checkForUpdates(true)),
     );
   } catch (err) {
     log.warn("Tray unavailable:", err);
@@ -565,6 +568,7 @@ app.whenReady().then(async () => {
   }
 
   instanceReady?.();
+  void checkForUpdates?.();
 });
 
 app.on("window-all-closed", () => {

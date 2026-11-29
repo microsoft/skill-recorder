@@ -28,6 +28,7 @@ export function createTray(
   stopRecording: () => Promise<unknown>,
   showRecorderWindow: () => void,
   showRecordingControls: () => void,
+  checkForUpdates?: () => void,
 ): Tray {
   const tray = new Tray(trayIcon() ?? fallbackTrayIcon());
   tray.setToolTip("Skill Recorder");
@@ -51,6 +52,7 @@ export function createTray(
             showRecorderWindow();
           },
         },
+        ...(checkForUpdates ? [{ label: "Check for updates", click: checkForUpdates }] : []),
         { label: "Quit", role: "quit" },
       ]),
     );
